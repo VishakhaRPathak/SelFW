@@ -5,7 +5,9 @@ import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.time.Duration;
 import java.time.Instant;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Properties;
 
 import org.openqa.selenium.By;
@@ -15,6 +17,7 @@ import org.openqa.selenium.TakesScreenshot;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.edge.EdgeDriver;
 import org.openqa.selenium.firefox.FirefoxDriver;
 import org.testng.annotations.AfterMethod;
@@ -48,7 +51,8 @@ public class Browser {
 	@BeforeMethod
 	public void launchBrowser() {
 		try {
-			FileInputStream fis = new FileInputStream("D:\\Eclipse-Files\\MavenProjectDemo\\src\\main\\java\\com\\SelFW\\MavenProjectDemo\\Configurations\\config.properties");
+			
+			FileInputStream fis = new FileInputStream(System.getProperty("user.dir")+"/src/main/java/com/SelFW/MavenProjectDemo/Configurations/config.properties");
 			prop.load(fis);
 		} catch (FileNotFoundException e) {
 			// TODO Auto-generated catch block
@@ -62,8 +66,14 @@ public class Browser {
 		
 		switch(browser.toLowerCase()) {
 			case "chrome":
+				Map<String, Object> prefs = new HashMap<>();
+				prefs.put("profile.password_manager_leak_detection", false);
+				prefs.put("credentials_enable_service", false);
+				prefs.put("profile.password_manager_enabled", false);
+				ChromeOptions options = new ChromeOptions();
+		        options.setExperimentalOption("prefs", prefs);
 				WebDriverManager.chromedriver().setup();
-				driver = new ChromeDriver();
+				driver = new ChromeDriver(options);
 				break;
 			case "edge":
 				WebDriverManager.edgedriver().setup();

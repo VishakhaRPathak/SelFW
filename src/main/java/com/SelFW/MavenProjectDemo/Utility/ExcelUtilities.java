@@ -13,8 +13,8 @@ import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 
 public class ExcelUtilities {
 	
-	public static Map getUserAddressDataFromExcel(String sheetName) {
-		Map<String, String> testData = new HashMap();
+	public static Map<String, String> getUserAddressDataFromExcel(String sheetName) {
+		Map<String, String> testData = new HashMap<String, String>();
 		try {
 			String userDir = System.getProperty("user.dir");
 			FileInputStream fis = new FileInputStream(userDir+"\\TestData\\UserAddress_Selenium.xlsx");
@@ -32,10 +32,8 @@ public class ExcelUtilities {
 				}
 			}
 		} catch (FileNotFoundException e) {
-			// TODO Auto-generated catch block
 			e.printStackTrace();
 		} catch (IOException e) {
-			// TODO Auto-generated catch block
 			e.printStackTrace();
 		}
 		return testData;

@@ -16,7 +16,6 @@ public class LoginPageTest extends Browser {
 		try {
 			test.info("URL: " + driver.getCurrentUrl());
 
-			System.out.println("Executed TC1");
 			String title = driver.getTitle();
 			Assert.assertEquals(title, "Swag Labs");
 			test.pass("Title is validated successfully " + title, getScreenshot());
@@ -67,6 +66,22 @@ public class LoginPageTest extends Browser {
 			test.pass("Validated- Invalid login message: " + actualErrorMessage, getScreenshot());
 		} catch (Throwable e) {
 			test.fail("Test failed " + e.getMessage(), getScreenshot());
+		}
+	}
+	
+	@Test(description = "Verify locked_out_user")
+	public void verifyLockedOutUser() {
+		ExtentTest test = reports.createTest("Verify locked_out_user");
+		try {
+			LoginPageLocators loginPageLocators = new LoginPageLocators(driver);
+			loginPageLocators.enterCredentials(prop.getProperty("lockedusername"), prop.getProperty("password"));
+			String actualErrorMessage = loginPageLocators.getErrorMessage();
+			Assert.assertEquals(actualErrorMessage,
+					"Epic sadface: Sorry, this user has been locked out.");
+			test.pass("Validated- Locked_out_user: " + actualErrorMessage, getScreenshot());
+		}
+		catch(Throwable e) {
+			test.fail("Test failed" + e.getMessage(), getScreenshot());
 		}
 	}
 
